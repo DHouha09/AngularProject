@@ -14,3 +14,12 @@ app-conference-list,
 app-footer {
   display: block;
 }
+.container {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 0 20px;
+}
+
+app-conference-list {
+  display: block;
+}

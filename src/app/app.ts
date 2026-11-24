@@ -8,6 +8,7 @@ import { FriendList } from './components/friend-list/friend-list';
 import { Notifications } from './components/notifications/notifications';
 import { Footer } from './components/footer/footer';
 import { RouterOutlet } from '@angular/router';
+import { ConferenceList } from './components/conference-list/conference-list';
 
 @Component({
   selector: 'app-root',
@@ -18,7 +19,8 @@ import { RouterOutlet } from '@angular/router';
     Profile,
     FriendList,
     Notifications,
-    Footer
+    Footer,
+    ConferenceList
   ],
   templateUrl: './app.html',
   styleUrl: './app.css'
