@@ -1,10 +1,8 @@
-
 export interface Conference {
   id: number;
-  title: string;
+  titre: string;
   description: string;
-  date: Date;
-  place: string;
-  maxParticipants: number;
-  nbParticipants: number;
+  date: string;
+  lieu: string;
+  places: number;
 }

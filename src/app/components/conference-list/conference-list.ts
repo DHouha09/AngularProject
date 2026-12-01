@@ -1,65 +1,85 @@
 
 import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { DatePipe, UpperCasePipe } from '@angular/common';
+
 import { Conference } from '../../models/conference';
+import { ConferenceDetails } from '../conference-details/conference-details';
 
 @Component({
   selector: 'app-conference-list',
   standalone: true,
-  imports: [FormsModule, DatePipe, UpperCasePipe],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ConferenceDetails
+  ],
   templateUrl: './conference-list.html',
-  styleUrl: './conference-list.css'
+  styleUrl: './conference-list.css',
 })
 export class ConferenceList {
 
-  searchText: string = '';
-
+  // Liste des conférences
   conferences: Conference[] = [
     {
       id: 1,
-      title: 'Angular 21 Conference',
-      description: 'Découvrir Angular 21',
-      date: new Date(2027, 10, 15),
-      place: 'Tunis',
-      maxParticipants: 50,
-      nbParticipants: 25
+      titre: 'Angular pour les débutants',
+      description: 'Introduction au framework Angular.',
+      date: '2026-12-15',
+      lieu: 'Tunis',
+      places: 20
     },
     {
       id: 2,
-      title: 'Signals Workshop',
-      description: 'Atelier sur les Signals',
-      date: new Date(2027, 10, 30),
-      place: 'Ariana',
-      maxParticipants: 30,
-      nbParticipants: 24
+      titre: 'Développement Web',
+      description: 'Les bases du développement Web moderne.',
+      date: '2026-12-20',
+      lieu: 'Sousse',
+      places: 15
     },
     {
       id: 3,
-      title: 'Web Conference',
-      description: 'Conférence développement web',
-      date: new Date(2027, 10, 20),
-      place: 'Sousse',
-      maxParticipants: 20,
-      nbParticipants: 20
+      titre: 'Intelligence artificielle',
+      description: 'Découverte de l’intelligence artificielle.',
+      date: '2026-12-25',
+      lieu: 'Sfax',
+      places: 8
     }
   ];
 
+  // Recherche
+  searchText: string = '';
+
+  // Conférence sélectionnée
+  selectedConference: Conference | null = null;
+
+  // Liste filtrée
   get filteredConferences(): Conference[] {
     return this.conferences.filter(conference =>
-      conference.title.toLowerCase().includes(
-        this.searchText.toLowerCase()
-      )
+      conference.titre.toLowerCase().includes(this.searchText.toLowerCase())
     );
   }
 
-  getRemainingPlaces(conference: Conference): number {
-    return conference.maxParticipants - conference.nbParticipants;
+  // Sélectionner une conférence
+  selectConference(conference: Conference): void {
+    this.selectedConference = conference;
   }
 
-  register(conference: Conference): void {
-    if (this.getRemainingPlaces(conference) > 0) {
-      conference.nbParticipants++;
-    }
+  // Calculer les places restantes
+  getRemainingPlaces(conference: Conference): number {
+    return conference.places;
   }
+
+  // Inscription
+ register(conference: Conference): void {
+  if (conference.places > 0) {
+    conference.places--;
+
+    alert(
+      'Inscription réussie à la conférence : ' +
+      conference.titre
+    );
+  }
+}
+
 }
