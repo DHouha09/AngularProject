@@ -1,7 +1,8 @@
 
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Confservices } from '../../Services/confservices';
 
 import { Conference } from '../../models/conference';
 import { ConferenceDetails } from '../conference-details/conference-details';
@@ -18,6 +19,9 @@ import { ConferenceDetails } from '../conference-details/conference-details';
   styleUrl: './conference-list.css',
 })
 export class ConferenceList {
+
+    service = inject(Confservices);
+    conference: Conference[] = this.service.listConfs;
 
   // Liste des conférences
   conferences: Conference[] = [
@@ -47,16 +51,18 @@ export class ConferenceList {
     }
   ];
 
-  // Recherche
+  // Texte de recherche
   searchText: string = '';
 
   // Conférence sélectionnée
   selectedConference: Conference | null = null;
 
-  // Liste filtrée
+  // Filtrer les conférences selon leur titre
   get filteredConferences(): Conference[] {
     return this.conferences.filter(conference =>
-      conference.titre.toLowerCase().includes(this.searchText.toLowerCase())
+      conference.titre
+        .toLowerCase()
+        .includes(this.searchText.toLowerCase())
     );
   }
 
@@ -65,20 +71,15 @@ export class ConferenceList {
     this.selectedConference = conference;
   }
 
-  // Calculer les places restantes
+  // Retourner le nombre de places restantes
   getRemainingPlaces(conference: Conference): number {
     return conference.places;
   }
 
-  // Inscription
- register(conference: Conference): void {
+  // Inscription à une conférence
+  register(conference: Conference): void {
   if (conference.places > 0) {
     conference.places--;
-
-    alert(
-      'Inscription réussie à la conférence : ' +
-      conference.titre
-    );
   }
 }
 

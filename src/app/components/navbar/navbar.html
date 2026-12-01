@@ -1,8 +1,19 @@
 
 <nav class="navbar">
-  <a href="#">Accueil</a>
-  <a href="#profil">Profil</a>
-  <a href="#conference-list">Conférences</a>
-  <a href="#amis">Amis</a>
-  <a href="#notifications">Notifications</a>
+<!-- 
+  @for (item of links; track item.name) {
+
+    <a [href]="item.url">
+      {{ item.name }}
+    </a>
+
+    @if (item.name === 'Conférences') {
+      <span>({{ length }})</span>
+    }
+  } -->
+  <a routerLink="conflist">Conferences</a>
+  <a routerLink="friends">Amis</a>
+  <a routerLink="notif">Notifications</a>
+  <a routerLink="profile">Profile</a>
+
 </nav>
